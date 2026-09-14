@@ -57,3 +57,21 @@ If you use RSL-RL in your research, please cite the [paper](https://arxiv.org/ab
   year={2025}
 }
 ```
+
+### Fork-specific extensions
+
+This fork's SONIC actor, LoRA and cross-attention extractor,
+supporting PPO, and monolithic ONNX export were developed as part of
+[ViBe](https://arxiv.org/abs/2609.09918). If you use these extensions, please consider citing:
+
+```bibtex
+@misc{krishna2026vibe,
+  title={ViBe: Visual Behavior Adaptation for Perceptive Humanoid Whole-Body Control},
+  author={Lokesh Krishna and Sarvesh Venkatesan and An Zhang and Quan Nguyen},
+  year={2026},
+  eprint={2609.09918},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2609.09918},
+}
+```
