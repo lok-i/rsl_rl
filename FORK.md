@@ -110,6 +110,7 @@ goal -> norm -> encoder -> tanh latent ─┐
 proprio -> norm ────────────────────────┴─ decoder -> action     (blocks: Linear -> LayerNorm -> GELU)
 ```
 
+It is adapted from SuperMimic's actor (Apache-2.0, `licenses/dependencies/supermimic-license.txt`).
 It is standalone by design and shares no code with the SONIC models. It exposes the same surface:
 decoder (or encoder) LoRA through `BlockMLPWithAdapter`, `meta['action_std']` with `std_scale`,
 the frozen-latent cache, body AMP, and folded ONNX export. Mocke owns the checkpoint port and

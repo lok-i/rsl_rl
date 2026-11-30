@@ -12,6 +12,11 @@ SuperMimic motion-tracking actor (Liao et al. 2026, arXiv:2610.28480), motion en
 
 Blocks are ``Linear -> LayerNorm -> GELU``. Normalizers are frozen at the checkpoint's statistics,
 and observation layouts are baked into the ported checkpoint, never permuted at runtime.
+
+Adapted from SuperMimic's ``MultiEncoderAE`` (Copyright 2026 The SuperMimic Authors, Apache-2.0,
+https://github.com/HybridRobotics/supermimic; see ``licenses/dependencies/supermimic-license.txt``).
+Changes: motion encoder + shared decoder only; slot routing, the velocity encoder and the latent-BC
+loss are dropped; LoRA, a PPO distribution head and ONNX export are added.
 """
 
 from __future__ import annotations
