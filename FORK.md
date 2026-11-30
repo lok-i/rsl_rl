@@ -100,6 +100,25 @@ python scripts/play_textop.py --num_envs 1
 The command loads the base through an adapter model with every adapter skipped. Frozen
 checkpoint inference is supported; reproducing TextOp training is not claimed.
 
+### supermimic
+
+`SuperMimicBaseModel` and `SuperMimicWithAdapterModel` host a frozen SuperMimic actor
+([arXiv:2610.28480](https://arxiv.org/abs/2610.28480)):
+
+```text
+goal -> norm -> encoder -> tanh latent ─┐
+proprio -> norm ────────────────────────┴─ decoder -> action     (blocks: Linear -> LayerNorm -> GELU)
+```
+
+It is standalone by design and shares no code with the SONIC models. It exposes the same surface:
+decoder (or encoder) LoRA through `BlockMLPWithAdapter`, `meta['action_std']` with `std_scale`,
+the frozen-latent cache, body AMP, and folded ONNX export. Mocke owns the checkpoint port and
+the real-checkpoint smoke:
+
+```bash
+python scripts/play_supermimic.py --num_envs 1
+```
+
 ### auxiliary objectives
 
 `PPOAux`, `StateFdAux`, and `LatentFdAux` support Vibe's `-Sfd` and `-Lfd` research rows. They
@@ -137,7 +156,7 @@ runners depend on them.
 
 The following constructor combinations are outside the supported release contract:
 
-- adapted SONIC encoder export
+- adapted SONIC or SuperMimic encoder export
 - per-layer rank lists that skip the first adapter during ONNX folding
 - several token terms whose source identity must remain distinct
 - learned-query-only ONNX extraction with no explicit query group
@@ -156,9 +175,10 @@ ruff check .
 ruff format --check .
 pytest tests/
 pytest tests/models/test_sonic_onnx_export.py
+pytest tests/models/test_supermimic_model.py
 ```
 
-Mocke owns the real-checkpoint SONIC and TextOp environment smokes. Orcs and Vibe own their
+Mocke owns the real-checkpoint SONIC, SuperMimic and TextOp environment smokes. Orcs and Vibe own their
 registered task and fresh-install checks.
 
 ## upstream
