@@ -76,7 +76,9 @@ actor |= {
 ```
 
 `alpha` is the adapter scale numerator: low-rank adapters use `alpha / rank`. Changing rank
-at fixed alpha therefore changes both capacity and update scale.
+at fixed alpha therefore changes both capacity and update scale. A positive rank at or above
+`min(in, out)` cannot be honored: that layer falls back to a full-rank delta at scale `alpha`
+(not `alpha / rank`) and warns. Adapter 0 reads the adapter stream, so keep rank below its width.
 
 ## bleeding edge
 
