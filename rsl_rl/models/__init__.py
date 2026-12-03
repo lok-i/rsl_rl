@@ -13,6 +13,7 @@ from .mlp_sidecar_model import MLPWithSidecarModel, ModularNormMLPWithSidecarMod
 from .rnn_model import RNNModel
 from .sonic_adapter_model import SonicWithAdapterModel
 from .sonic_base_model import SonicBaseModel
+from .supermimic_model import SuperMimicBaseModel, SuperMimicWithAdapterModel
 
 __all__ = [
     "CNNModel",
@@ -26,4 +27,6 @@ __all__ = [
     "RNNModel",
     "SonicBaseModel",
     "SonicWithAdapterModel",
+    "SuperMimicBaseModel",
+    "SuperMimicWithAdapterModel",
 ]

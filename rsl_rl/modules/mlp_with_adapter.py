@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import torch
 import torch.nn as nn
+import warnings
 
 from .mlp import MLP
 from .modular_norm_mlp import ModularNormMLP
@@ -40,6 +41,14 @@ class Adapter(nn.Module):
         super().__init__()
 
         self.low_rank = 0 < rank < min(input_dim, output_dim)
+        if rank > 0 and not self.low_rank:
+            # A requested rank that the layer cannot honor silently changed the update's size
+            # (scale alpha, not alpha / rank): say so instead.
+            warnings.warn(
+                f"Adapter rank {rank} >= min({input_dim}, {output_dim}): full-rank delta at scale alpha={alpha}"
+                f" (not alpha/rank={alpha / rank:.3g}). Keep rank below the layer width for LoRA.",
+                stacklevel=2,
+            )
         if self.low_rank:
             self.down = nn.Linear(input_dim, rank, bias=False)
             self.up = nn.Linear(rank, output_dim, bias=False)
